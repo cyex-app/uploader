@@ -30,7 +30,11 @@ Only people with the upload key can upload; anyone with a link can open it.
    max_upload_mib = 5120              # optional, default 5120 (5 GB)
    ```
 
-2. `cargo run -r` (run it from the repository root, it serves `static/`).
+2. Run `nix run .` or `cargo run -r` from the repository root.
+
+The Nix package includes the viewer assets. You can also run
+`nix run github:cyex-app/uploader` from the directory containing `config.toml`.
+Use `nix develop` for the Rust toolchain and `nix flake check` to build and test.
 
 Put it behind a reverse proxy for HTTPS. If the proxy limits body size, raise that limit to
 match `max_upload_mib`.

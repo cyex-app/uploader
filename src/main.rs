@@ -38,7 +38,7 @@ async fn not_found_svc(req: ServiceRequest) -> Result<ServiceResponse, actix_web
 
 #[route("/favicon.ico", method = "GET", method = "HEAD")]
 async fn favicon() -> impl Responder {
-    NamedFile::open("./static/favicon.svg")
+    NamedFile::open(assets::dir().join("favicon.svg"))
 }
 
 /// The request log's root span. Deletion links carry their key in the path (`/d/{name}/{key}`),
@@ -149,7 +149,7 @@ async fn main() -> std::io::Result<()> {
                         }
                     })
                     .service(
-                        Files::new("", "static")
+                        Files::new("", assets::dir())
                             .use_etag(true)
                             .use_last_modified(true)
                             .default_handler(fn_service(not_found_svc)),
@@ -161,7 +161,7 @@ async fn main() -> std::io::Result<()> {
                 web::scope("/static")
                     .wrap(DefaultHeaders::new().add((header::CACHE_CONTROL, "no-cache")))
                     .service(
-                        Files::new("", "static")
+                        Files::new("", assets::dir())
                             .use_etag(true)
                             .use_last_modified(true)
                             .default_handler(fn_service(not_found_svc)),

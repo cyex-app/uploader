@@ -14,8 +14,11 @@ use std::{
 
 use sha2::{Digest, Sha256};
 
-static BASE: LazyLock<String> =
-    LazyLock::new(|| format!("/static/v-{}", version_of(Path::new("static"))));
+static BASE: LazyLock<String> = LazyLock::new(|| format!("/static/v-{}", version_of(dir())));
+
+pub fn dir() -> &'static Path {
+    Path::new(option_env!("UPLOADER_STATIC_DIR").unwrap_or("static"))
+}
 
 /// Where this build's static files are served, e.g. `/static/v-1a2b3c4d`. No trailing slash.
 pub fn base() -> &'static str {
